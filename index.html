@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RE_YOUME — Инвестиционная презентация продукта</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --coral: #FF5648;
+    --pink: #FF2A85;
+    --blue: #385EFF;
+    --blue-light: #6E8BFF;
+    --purple: #8C52FF;
+    --text: #0B0B10;
+    --muted: #626675;
+    --white: #FFFFFF;
+    --radius-pill: 999px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%; height: 100%;
+    background: #E8EAF2;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--text);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .viewport {
+    width: 100vw; height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+
+  .stage {
+    width: 1280px; height: 720px;
+    position: relative;
+    transform-origin: center center;
+    background: var(--white);
+    border-radius: 24px;
+    box-shadow: 0 30px 90px rgba(10, 12, 30, 0.18);
+    overflow: hidden;
+  }
+
+  .slide {
+    position: absolute; inset: 0;
+    padding: 24px 40px 18px;
+    opacity: 0; pointer-events: none;
+    transform: translateY(14px) scale(0.99);
+    transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex; flex-direction: column;
+    background: var(--white);
+  }
+
+  .slide.active {
+    opacity: 1; pointer-events: auto;
+    transform: translateY(0) scale(1);
+    z-index: 2;
+  }
+
+  .brand {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 800; font-size: 17px; letter-spacing: -0.02em;
+  }
+  .brand-icon {
+    width: 32px; height: 28px; border-radius: 8px;
+    background: linear-gradient(135deg, #FF2A85, #FF5648);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 12px; font-weight: 900; letter-spacing: -0.02em;
+  }
+
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 18px; border-radius: var(--radius-pill);
+    font-weight: 700; font-size: 19px; line-height: 1;
+    vertical-align: middle; white-space: nowrap;
+  }
+  .pill-coral { background: var(--coral); color: #fff; }
+  .pill-outline { border: 2.5px solid var(--text); color: var(--text); background: transparent; }
+  .pill-blue { background: linear-gradient(90deg, #385EFF, #6E8BFF); color: #fff; }
+  .pill-gradient { background: linear-gradient(90deg, #FF2A85, #FF5648); color: #fff; }
+  .pill-white { background: #fff; color: var(--text); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+
+  .slide-tag {
+    font-size: 12.5px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--muted); margin-bottom: 4px;
+  }
+
+  .slide-head {
+    font-size: 36px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.12;
+  }
+
+  .footer-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12.5px; color: var(--muted); font-weight: 600;
+    margin-top: 4px;
+  }
+
+  /* ============ PHONE MOCKUPS ============ */
+  .phone {
+    width: 250px; height: 500px;
+    border-radius: 34px;
+    background: #0B0B14;
+    padding: 7px;
+    box-shadow: 0 26px 54px rgba(10, 12, 30, 0.28), inset 0 0 0 1px rgba(255,255,255,0.08);
+    position: relative;
+    flex-shrink: 0;
+  }
+  .phone-notch {
+    position: absolute; top: 13px; left: 50%; transform: translateX(-50%);
+    width: 68px; height: 16px; border-radius: 999px; background: #0B0B14; z-index: 6;
+  }
+  .phone-screen {
+    width: 100%; height: 100%;
+    border-radius: 28px; overflow: hidden;
+    background: #fff; display: flex; flex-direction: column; position: relative;
+  }
+
+  .scr-picker .scr-head {
+    background: linear-gradient(160deg, #6D4AFF 0%, #8C7BFF 52%, #B79BFF 100%);
+    color: #fff; padding: 30px 16px 14px;
+  }
+  .scr-brand {
+    font-size: 9px; font-weight: 800; letter-spacing: .05em;
+    opacity: .96; display: flex; gap: 5px; align-items: center;
+  }
+  .scr-logo {
+    width: 17px; height: 15px; border-radius: 4px;
+    background: linear-gradient(135deg, #FF2A85, #FF5648);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 6.5px; font-weight: 900; color: #fff;
+  }
+  .scr-title { font-size: 18.5px; font-weight: 800; line-height: 1.12; margin-top: 12px; letter-spacing: -0.02em; }
+  .scr-sub { font-size: 9.5px; opacity: .88; margin-top: 6px; line-height: 1.32; }
+
+  .scr-body {
+    padding: 10px 12px; display: flex; flex-direction: column; gap: 7px;
+    flex: 1; background: #F5F6FB;
+  }
+  .scr-item {
+    background: #fff; border-radius: 12px; padding: 8px 10px;
+    display: flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 800; color: #0B0B10;
+    box-shadow: 0 4px 10px rgba(20, 24, 60, .06);
+    border: 1.5px solid transparent;
+  }
+  .scr-item.active { border-color: #385EFF; }
+  .scr-item small { display: block; font-weight: 500; font-size: 8.5px; color: #7A7F92; margin-top: 1px; }
+  .scr-ico {
+    width: 23px; height: 23px; border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 900; color: #fff; flex-shrink: 0;
+  }
+  .scr-btn {
+    margin: 8px 12px 12px; background: linear-gradient(90deg, #385EFF, #8C52FF);
+    color: #fff; text-align: center; padding: 10px; border-radius: 12px;
+    font-weight: 800; font-size: 10.5px;
+  }
+
+  .scr-q-head { padding: 28px 14px 6px; background: #fff; display: flex; flex-direction: column; gap: 6px; }
+  .scr-back { font-size: 9px; color: #7A7F92; font-weight: 700; }
+  .scr-progress { height: 4px; border-radius: 999px; background: #ECEEF6; overflow: hidden; }
+  .scr-progress > i {
+    display: block; height: 100%; width: 50%;
+    background: linear-gradient(90deg, #385EFF, #FF2A85); border-radius: 999px;
+  }
+  .scr-question { font-size: 15.5px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; margin-top: 4px; }
+  .scr-q-hint { font-size: 9px; color: #7A7F92; line-height: 1.3; }
+  .scr-chips { padding: 6px 14px 0; display: flex; flex-direction: column; gap: 6px; flex: 1; background: #fff; }
+  .scr-chip {
+    border: 1px solid #E2E5F0; border-radius: 10px; padding: 7px 9px;
+    font-size: 9.5px; font-weight: 600; color: #2B2F40; line-height: 1.28; background: #FAFBFE;
+  }
+  .scr-chip.selected { border-color: #385EFF; background: #EEF2FF; }
+  .scr-chip.add { color: #385EFF; border-style: dashed; text-align: center; font-weight: 700; }
+
+  .scr-result-head {
+    background: linear-gradient(160deg, #0B0B14 0%, #1B1C46 60%, #3A1E6E 100%);
+    color: #fff; padding: 30px 14px 12px;
+  }
+  .scr-result-pill {
+    display: inline-block; background: linear-gradient(90deg, #FF2A85, #FF5648);
+    padding: 4px 10px; border-radius: 999px; font-size: 8.5px; font-weight: 800;
+  }
+  .scr-result-title { font-size: 15px; font-weight: 800; margin-top: 8px; line-height: 1.15; }
+  .scr-result-sub { font-size: 9px; opacity: .8; margin-top: 4px; }
+  .scr-result-body { padding: 10px 14px; background: #fff; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+  .scr-line {
+    background: #F5F6FB; border-radius: 10px; padding: 7px 9px;
+    font-size: 9.5px; line-height: 1.3; color: #2B2F40;
+  }
+  .scr-line b {
+    display: block; font-size: 8px; text-transform: uppercase;
+    letter-spacing: .06em; color: #7A7F92; margin-bottom: 2px;
+  }
+  .scr-actions { display: flex; gap: 6px; padding: 0 14px 14px; background: #fff; }
+  .scr-act { flex: 1; text-align: center; padding: 9px; border-radius: 10px; font-size: 9px; font-weight: 800; }
+  .scr-act.primary { background: #0B0B10; color: #fff; }
+  .scr-act.ghost { background: #EEF2FF; color: #385EFF; }
+
+  .phone-caption {
+    margin-top: 8px; text-align: center;
+    font-size: 12px; font-weight: 800; color: var(--muted);
+    text-transform: uppercase; letter-spacing: .06em;
+  }
+  .phone-caption span { color: var(--text); }
+
+  /* ============ SLIDE 1: TITLE ============ */
+  .s1 { background: #FFFFFF; }
+  .s1-top { display: flex; justify-content: space-between; align-items: center; }
+  .s1-grid {
+    flex: 1; display: grid; grid-template-columns: 1.15fr 0.85fr;
+    gap: 18px; align-items: center; margin-top: 8px;
+  }
+  .s1-headline {
+    font-size: 43px; line-height: 1.12; font-weight: 800;
+    letter-spacing: -0.035em;
+  }
+  .s1-headline .pill { font-size: 36px; padding: 6px 16px; border-radius: 20px; }
+  .s1-sub {
+    margin-top: 16px; font-size: 17px; color: var(--muted);
+    line-height: 1.45; max-width: 640px;
+  }
+  .s1-pills { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .s1-pills .pill { font-size: 15px; padding: 7px 15px; }
+  .s1-visual {
+    position: relative; display: flex; align-items: center; justify-content: center;
+    height: 100%;
+  }
+  .s1-visual::before {
+    content: ''; position: absolute; width: 330px; height: 330px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(140,82,255,.22) 0%, rgba(56,94,255,.10) 50%, transparent 72%);
+    filter: blur(4px);
+  }
+  .float-tag {
+    position: absolute; z-index: 5;
+    padding: 7px 14px; border-radius: 999px;
+    font-size: 12px; font-weight: 800; color: #fff;
+    box-shadow: 0 10px 24px rgba(0,0,0,.18);
+    white-space: nowrap;
+  }
+
+  /* ============ SLIDE 2: PROBLEM ============ */
+  .s2 { background: #F5F6FB; }
+  .problem-grid {
+    flex: 1;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 12px; margin: 10px 0 8px;
+  }
+  .problem-card {
+    background: #fff; border-radius: 18px; padding: 16px 15px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 7px;
+    box-shadow: 0 10px 26px rgba(15, 20, 50, .06);
+    border-top: 5px solid var(--blue);
+  }
+  .problem-card.study { border-top-color: var(--purple); }
+  .problem-card.biz { border-top-color: var(--pink); }
+  .problem-card.life { border-top-color: var(--coral); }
+  .problem-ico {
+    width: 36px; height: 36px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 900; color: #fff;
+  }
+  .problem-title { font-size: 19px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+  .problem-desc { font-size: 14px; color: #4A4E60; line-height: 1.42; }
+  .problem-time {
+    font-size: 12.5px; font-weight: 800;
+    color: var(--text); background: #F5F6FB; border-radius: 8px;
+    padding: 7px 10px; line-height: 1.3;
+  }
+  .s2-bottom {
+    background: #0B0B14; color: #fff; border-radius: 16px;
+    padding: 13px 18px; font-size: 16px; font-weight: 600;
+    line-height: 1.4;
+  }
+  .s2-bottom strong { color: #FF857A; }
+
+  /* ============ SLIDE 3: COMPARISON ============ */
+  .s3 { background: #FFFFFF; }
+  .comp-table {
+    width: 100%; border-collapse: separate; border-spacing: 0 7px;
+    table-layout: fixed; flex: 1; height: 100%; margin: 6px 0;
+  }
+  .comp-table th {
+    text-align: left; font-size: 12.5px; text-transform: uppercase;
+    letter-spacing: .07em; color: var(--muted); padding: 0 12px 2px;
+    vertical-align: bottom;
+  }
+  .comp-table th.hl { color: var(--blue); }
+  .comp-table td {
+    background: #F5F6FB; padding: 11px 12px; font-size: 14.5px;
+    font-weight: 600; line-height: 1.3; vertical-align: middle;
+  }
+  .comp-table tr td:first-child { border-radius: 12px 0 0 12px; font-weight: 800; }
+  .comp-table tr td:last-child { border-radius: 0 12px 12px 0; }
+  .comp-table td.hl {
+    background: #EEF2FF; font-weight: 800; color: #1B2A8A;
+  }
+  .comp-yes { color: #1FBF75; font-weight: 900; }
+  .comp-no { color: #B8BCC9; font-weight: 900; }
+  .comp-part { color: #E8A317; font-weight: 800; font-size: 12.5px; }
+  .s3-note { display: flex; gap: 10px; margin-top: 4px; }
+  .s3-note-card {
+    flex: 1; background: #0B0B14; color: #fff; border-radius: 14px;
+    padding: 12px 15px; font-size: 13.5px; font-weight: 600; line-height: 1.35;
+  }
+  .s3-note-card span { color: #8FB0FF; font-weight: 800; }
+
+  /* ============ SLIDE 4: PRODUCT OVERVIEW ============ */
+  .s4 { background: linear-gradient(180deg, #F4F5FB 0%, #EAECF7 100%); }
+  .s4-grid {
+    flex: 1; display: grid; grid-template-columns: 1.05fr 0.95fr;
+    gap: 22px; align-items: center;
+  }
+  .steps { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; height: 100%; }
+  .step {
+    display: flex; gap: 13px; background: #fff; border-radius: 18px;
+    padding: 14px 16px; box-shadow: 0 10px 26px rgba(15, 20, 50, .06);
+    flex: 1; align-items: center;
+  }
+  .step-num {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: linear-gradient(135deg, #385EFF, #FF2A85);
+    color: #fff; display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 15px; flex-shrink: 0;
+  }
+  .step-title { font-size: 17px; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; }
+  .step-desc { font-size: 13.5px; color: #4A4E60; line-height: 1.38; margin-top: 2px; }
+  .s4-visual { position: relative; display: flex; justify-content: center; align-items: center; }
+  .s4-visual::before {
+    content: ''; position: absolute; width: 310px; height: 310px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(56,94,255,.16) 0%, transparent 70%);
+  }
+  .s4-badges { position: absolute; right: -4px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 7px; z-index: 6; }
+  .s4-badge {
+    padding: 6px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
+    color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.16); white-space: nowrap;
+  }
+
+  /* ============ SLIDE 5: DEMO ============ */
+  .s5 { background: #FFFFFF; }
+  .demo-row {
+    flex: 1; display: flex; justify-content: center; align-items: center;
+    gap: 28px; margin: 2px 0;
+  }
+  .demo-item { display: flex; flex-direction: column; align-items: center; }
+
+  /* ============ SLIDE 6: FOUR VERSIONS ============ */
+  .s6 { background: #F5F6FB; }
+  .person-strip {
+    display: flex; align-items: center; gap: 12px;
+    background: #0B0B14; color: #fff; border-radius: 14px;
+    padding: 11px 16px; font-size: 14px; font-weight: 500; line-height: 1.35;
+    margin: 6px 0 10px;
+  }
+  .person-avatar {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: linear-gradient(135deg, #385EFF, #FF2A85);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 14px; flex-shrink: 0;
+  }
+  .person-strip strong { color: #8FB0FF; }
+  .scenario-grid {
+    flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+    margin-bottom: 4px;
+  }
+  .scenario-card {
+    background: #fff; border-radius: 18px; padding: 15px 14px;
+    display: flex; flex-direction: column; gap: 7px;
+    box-shadow: 0 10px 26px rgba(15, 20, 50, .07);
+    border-top: 5px solid var(--blue);
+  }
+  .scenario-card.study { border-top-color: var(--purple); }
+  .scenario-card.biz { border-top-color: var(--pink); }
+  .scenario-card.life { border-top-color: var(--coral); }
+  .sc-tag { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .sc-title { font-size: 18px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+  .sc-q { font-size: 13px; font-weight: 700; color: #385EFF; line-height: 1.3; }
+  .scenario-card.study .sc-q { color: #7A4DFF; }
+  .scenario-card.biz .sc-q { color: #E0247A; }
+  .scenario-card.life .sc-q { color: #E04434; }
+  .sc-version {
+    margin-top: auto; font-size: 12.5px; color: #2B2F40; line-height: 1.4;
+    background: #F5F6FB; border-radius: 10px; padding: 8px 10px;
+  }
+  .sc-version b { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 2px; }
+
+  /* ============ SLIDE 7: FEATURES ============ */
+  .s7 { background: #FFFFFF; }
+  .feature-grid {
+    flex: 1; display: grid; grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 1fr); gap: 11px; margin: 8px 0 4px;
+  }
+  .feature-card {
+    background: #F5F6FB; border-radius: 16px; padding: 14px 15px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 7px;
+  }
+  .feature-ico {
+    width: 32px; height: 32px; border-radius: 10px; background: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; box-shadow: 0 4px 10px rgba(20, 24, 60, .07);
+  }
+  .feature-title { font-size: 16px; font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; }
+  .feature-desc { font-size: 12.5px; color: #4A4E60; line-height: 1.38; }
+
+  /* ============ SLIDE 8: VALUE ============ */
+  .s8 { background: radial-gradient(circle at 80% 20%, #2B2D6E 0%, #0B0B14 55%, #06060A 100%); color: #fff; }
+  .s8 .slide-tag { color: #9FA4C4; }
+  .value-grid { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 8px 0 10px; }
+  .value-card {
+    background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14);
+    border-radius: 20px; padding: 18px 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    backdrop-filter: blur(12px);
+  }
+  .value-metric {
+    font-size: 42px; font-weight: 800; letter-spacing: -0.04em; line-height: 1;
+    background: linear-gradient(90deg, #6E8BFF, #FF2A85);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .value-title { font-size: 19px; font-weight: 800; line-height: 1.2; }
+  .value-desc { font-size: 14px; color: #B4B8D4; line-height: 1.42; }
+  .retention-strip {
+    background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14);
+    border-radius: 16px; padding: 14px 18px; font-size: 14.5px; color: #C7CCF0;
+    line-height: 1.42; font-weight: 500;
+  }
+  .retention-strip strong { color: #fff; }
+
+  /* ============ SLIDE 9: MARKET & MODEL ============ */
+  .s9 { background: #F5F6FB; }
+  .mm-grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 4px; }
+  .mm-col-title {
+    font-size: 12.5px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: .08em; color: var(--muted); margin-bottom: 7px;
+  }
+  .mm-stack { display: flex; flex-direction: column; gap: 9px; height: calc(100% - 24px); }
+  .mkt-card {
+    background: #fff; border-radius: 16px; padding: 13px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    box-shadow: 0 8px 20px rgba(15, 20, 50, .05);
+    border-left: 5px solid var(--blue);
+    flex: 1;
+  }
+  .mkt-card:nth-child(2) { border-left-color: var(--purple); }
+  .mkt-card:nth-child(3) { border-left-color: var(--coral); }
+  .mkt-name { font-size: 15px; font-weight: 800; line-height: 1.2; }
+  .mkt-desc { font-size: 12px; color: var(--muted); line-height: 1.32; margin-top: 2px; }
+  .mkt-size { font-size: 24px; font-weight: 800; letter-spacing: -0.03em; white-space: nowrap; }
+  .mkt-cagr { font-size: 10.5px; font-weight: 700; color: #1FBF75; white-space: nowrap; }
+  .bm-card2 {
+    background: #fff; border-radius: 16px; padding: 12px 16px;
+    box-shadow: 0 8px 20px rgba(15, 20, 50, .05);
+    display: flex; flex-direction: column; justify-content: center; gap: 3px;
+    border-left: 5px solid var(--pink);
+    flex: 1;
+  }
+  .bm-card2:nth-child(2) { border-left-color: var(--blue); }
+  .bm-card2:nth-child(3) { border-left-color: var(--purple); }
+  .bm-badge { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .bm-t { font-size: 16px; font-weight: 800; line-height: 1.2; }
+  .bm-d { font-size: 12.5px; color: #4A4E60; line-height: 1.35; }
+  .sources {
+    margin-top: 6px; font-size: 10.5px; color: #8A8FA3; line-height: 1.4;
+    border-top: 1px solid #E2E5F0; padding-top: 6px;
+  }
+  .sources a { color: #385EFF; text-decoration: none; }
+
+  /* ============ SLIDE 10: ROADMAP & ASK ============ */
+  .s10 { background: linear-gradient(135deg, #07070E 0%, #141535 55%, #2B195E 100%); color: #fff; }
+  .s10 .slide-tag { color: #A6ACD8; }
+  .roadmap-grid { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; margin: 8px 0 10px; }
+  .road-card {
+    background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14);
+    border-radius: 18px; padding: 16px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 7px;
+  }
+  .road-phase { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; color: #6E8BFF; }
+  .road-title { font-size: 18px; font-weight: 800; line-height: 1.2; }
+  .road-desc { font-size: 13px; color: #B4B8D4; line-height: 1.4; }
+  .ask-bar {
+    background: linear-gradient(90deg, #385EFF, #8C52FF);
+    border-radius: 16px; padding: 14px 20px;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    margin-top: 4px;
+  }
+  .ask-label { font-size: 12.5px; font-weight: 700; opacity: .85; }
+  .ask-value { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+  .ask-right { font-size: 13.5px; opacity: .92; text-align: right; line-height: 1.38; max-width: 440px; }
+  .cta-row { display: flex; gap: 10px; margin-top: 8px; }
+  .cta-row .pill { font-size: 15px; padding: 8px 16px; }
+
+  /* ---------- CONTROLS ---------- */
+  .controls {
+    position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+    z-index: 50; display: flex; align-items: center; gap: 12px;
+    background: rgba(12, 12, 22, 0.82); backdrop-filter: blur(12px);
+    padding: 8px 14px; border-radius: 999px; color: #fff;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  }
+  .ctrl-btn {
+    border: none; background: rgba(255,255,255,0.14); color: #fff;
+    width: 34px; height: 34px; border-radius: 50%; cursor: pointer;
+    font-size: 16px; display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .ctrl-btn:hover { background: rgba(255,255,255,0.28); }
+  .ctrl-counter {
+    font-size: 13px; font-weight: 700; min-width: 54px;
+    text-align: center; font-variant-numeric: tabular-nums;
+  }
+  .progress-top {
+    position: fixed; top: 0; left: 0; height: 3px;
+    background: linear-gradient(90deg, #385EFF, #FF2A85, #FF5648);
+    z-index: 100; transition: width 0.35s ease;
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-top" id="progressBar"></div>
+
+<div class="viewport">
+  <div class="stage" id="stage">
+
+    <!-- ============ SLIDE 1: TITLE ============ -->
+    <section class="slide s1 active">
+      <div class="s1-top">
+        <div class="brand"><div class="brand-icon">RY</div> RE_YOUME</div>
+        <div class="slide-tag" style="margin:0;">Инвестиционная презентация · 2026</div>
+      </div>
+      <div class="s1-grid">
+        <div>
+          <div class="s1-headline">
+            RE_YOUME помогает рассказать<br>
+            о тебе <span class="pill pill-coral">по-настоящему</span>
+          </div>
+          <p class="s1-sub">
+            Не только навыки и достижения, но и характер, интересы, ценности — в версии, которая отвечает на вопрос другой стороны. Для собеседования, поступления, деловой встречи или первого знакомства: 15–30 секунд, 60–90 секунд, 2 минуты или 300–500 слов.
+          </p>
+          <div class="s1-pills">
+            <span class="pill pill-blue">4 сценария</span>
+            <span class="pill pill-gradient">3 минуты на версию</span>
+            <span class="pill pill-outline">без шаблонов</span>
+          </div>
+        </div>
+        <div class="s1-visual">
+          <div class="float-tag" style="top: 14px; left: 8px; background: linear-gradient(90deg,#385EFF,#6E8BFF);">💼 Работа</div>
+          <div class="float-tag" style="top: 34px; right: 0; background: linear-gradient(90deg,#8C52FF,#B07CFF);">🎓 Поступление</div>
+          <div class="float-tag" style="bottom: 44px; left: 0; background: linear-gradient(90deg,#FF2A85,#FF6BA8);">🤝 Деловое</div>
+          <div class="float-tag" style="bottom: 18px; right: 6px; background: linear-gradient(90deg,#FF5648,#FF8A5C);">❤️ Личное</div>
+
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen scr-picker">
+              <div class="scr-head">
+                <div class="scr-brand"><span class="scr-logo">RY</span> RE_YOUME</div>
+                <div class="scr-title">Для какого момента<br>собираем?</div>
+                <div class="scr-sub">Выберите сценарий — вопросы и длина подстроятся</div>
+              </div>
+              <div class="scr-body">
+                <div class="scr-item active">
+                  <div class="scr-ico" style="background:linear-gradient(135deg,#385EFF,#6E8BFF);">Р</div>
+                  <div>Работа<small>собеседование · отклик</small></div>
+                </div>
+                <div class="scr-item">
+                  <div class="scr-ico" style="background:linear-gradient(135deg,#8C52FF,#B07CFF);">У</div>
+                  <div>Поступление<small>вуз · колледж · магистратура</small></div>
+                </div>
+                <div class="scr-item">
+                  <div class="scr-ico" style="background:linear-gradient(135deg,#FF2A85,#FF6BA8);">Д</div>
+                  <div>Деловое знакомство<small>мероприятие · партнёр</small></div>
+                </div>
+                <div class="scr-item">
+                  <div class="scr-ico" style="background:linear-gradient(135deg,#FF5648,#FF8A5C);">Л</div>
+                  <div>Личное знакомство<small>свидание · общий круг</small></div>
+                </div>
+              </div>
+              <div class="scr-btn">Продолжить →</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bar">
+        <span>RE_YOUME · конструктор персонализированных самопрезентаций</span>
+        <span>Листайте стрелками ← →</span>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 2: PROBLEM ============ -->
+    <section class="slide s2">
+      <div>
+        <div class="slide-tag">Проблема</div>
+        <h2 class="slide-head">Один рассказ о себе не работает<br>в разных жизненных ситуациях</h2>
+      </div>
+      <div class="problem-grid">
+        <div class="problem-card">
+          <div class="problem-ico" style="background:linear-gradient(135deg,#385EFF,#6E8BFF);">Р</div>
+          <div class="problem-title">Работа</div>
+          <div class="problem-desc">HR ищет ответ «почему он подходит на роль», а получает пересказ обязанностей и список навыков.</div>
+          <div class="problem-time">42% HR решают за 10 секунд · 77% боятся ATS</div>
+        </div>
+        <div class="problem-card study">
+          <div class="problem-ico" style="background:linear-gradient(135deg,#8C52FF,#B07CFF);">У</div>
+          <div class="problem-title">Поступление</div>
+          <div class="problem-desc">Сотни заявок с одинаковыми баллами. Комиссии нужна причина выбрать именно вас, а не пересказ аттестата.</div>
+          <div class="problem-time">Одинаковые оценки · неясная мотивация</div>
+        </div>
+        <div class="problem-card biz">
+          <div class="problem-ico" style="background:linear-gradient(135deg,#FF2A85,#FF6BA8);">Д</div>
+          <div class="problem-title">Деловое знакомство</div>
+          <div class="problem-desc">На мероприятии 30 секунд, чтобы понять, чем вы полезны. Должность без ответа «что вы решаете» не работает.</div>
+          <div class="problem-time">30 секунд на первый контакт</div>
+        </div>
+        <div class="problem-card life">
+          <div class="problem-ico" style="background:linear-gradient(135deg,#FF5648,#FF8A5C);">Л</div>
+          <div class="problem-title">Личное знакомство</div>
+          <div class="problem-desc">В анкете или на вечеринке 5–10 секунд, чтобы решить, продолжать ли. Резюме и самопохвала отпугивают.</div>
+          <div class="problem-time">5–10 секунд на решение</div>
+        </div>
+      </div>
+      <div class="s2-bottom">
+        <strong>Итог:</strong> человек тратит часы на один универсальный текст — и проигрывает в моменте, когда решается его судьба: собеседование, поступление, партнёрство или знакомство.
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 3: WHY TOOLS FAIL ============ -->
+    <section class="slide s3">
+      <div>
+        <div class="slide-tag">Почему существующие инструменты не работают</div>
+        <h2 class="slide-head">Резюме даёт документ, ChatGPT — текст, коуч — долго.<br>Никто не даёт версию под момент</h2>
+      </div>
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th style="width: 24%;">Критерий</th>
+            <th style="width: 18%;">Резюме-шаблоны</th>
+            <th style="width: 18%;">AI-писатели<br>(ChatGPT)</th>
+            <th style="width: 17%;">Карьерные коучи</th>
+            <th class="hl" style="width: 23%;">RE_YOUME</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Под конкретный момент</td>
+            <td><span class="comp-no">✕</span> один шаблон</td>
+            <td><span class="comp-no">✕</span> общий текст</td>
+            <td><span class="comp-part">частично</span></td>
+            <td class="hl"><span class="comp-yes">✓</span> 4 сценария</td>
+          </tr>
+          <tr>
+            <td>Версии разной длины</td>
+            <td><span class="comp-no">✕</span></td>
+            <td><span class="comp-no">✕</span></td>
+            <td><span class="comp-yes">✓</span></td>
+            <td class="hl"><span class="comp-yes">✓</span> 15 сек — 500 слов</td>
+          </tr>
+          <tr>
+            <td>Ответ на вопрос другой стороны</td>
+            <td><span class="comp-no">✕</span></td>
+            <td><span class="comp-no">✕</span></td>
+            <td><span class="comp-part">частично</span></td>
+            <td class="hl"><span class="comp-yes">✓</span> ядро продукта</td>
+          </tr>
+          <tr>
+            <td>Факты и доказательства вместо общих слов</td>
+            <td><span class="comp-no">✕</span></td>
+            <td><span class="comp-no">✕</span></td>
+            <td><span class="comp-yes">✓</span></td>
+            <td class="hl"><span class="comp-yes">✓</span> конструктор</td>
+          </tr>
+          <tr>
+            <td>Практика перед встречей</td>
+            <td><span class="comp-no">✕</span></td>
+            <td><span class="comp-no">✕</span></td>
+            <td><span class="comp-yes">✓</span></td>
+            <td class="hl"><span class="comp-yes">✓</span> Q&amp;A-тренажёр</td>
+          </tr>
+          <tr>
+            <td>Скорость и цена</td>
+            <td>быстро, но шаблонно</td>
+            <td>быстро, но без контекста</td>
+            <td>долго и дорого</td>
+            <td class="hl">3 минуты · подписка</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="s3-note">
+        <div class="s3-note-card"><span>Работа:</span> нужен ответ «почему я подхожу» — а не список обязанностей</div>
+        <div class="s3-note-card"><span>Поступление:</span> нужна мотивация и знание программы — а не пересказ аттестата</div>
+        <div class="s3-note-card"><span>Знакомство:</span> нужна роль и польза или живая деталь — а не резюме</div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 4: PRODUCT OVERVIEW ============ -->
+    <section class="slide s4">
+      <div>
+        <div class="slide-tag">Продукт</div>
+        <h2 class="slide-head">RE_YOUME: выберите момент — получите готовую версию</h2>
+      </div>
+      <div class="s4-grid">
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div>
+              <div class="step-title">Выберите сценарий</div>
+              <div class="step-desc">Работа, Поступление, Деловое или Личное знакомство. Приложение само подбирает вопросы, структуру и длину под этот контекст.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div>
+              <div class="step-title">Ответьте на 3–5 точных вопросов</div>
+              <div class="step-desc">Не нужно писать текст. Вы указываете только факты: задачу, действие, результат или живую деталь — остальное собирает система.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div>
+              <div class="step-title">Получите версию и отрепетируйте</div>
+              <div class="step-desc">Готовый рассказ нужной длины: 15–30 сек, 60–90 сек, 2 мин или 300–500 слов. Плюс тренировка ответов на уточняющие вопросы.</div>
+            </div>
+          </div>
+        </div>
+        <div class="s4-visual">
+          <div class="s4-badges">
+            <div class="s4-badge" style="background:linear-gradient(90deg,#FF5648,#FF8A5C);">15–30 сек · личное</div>
+            <div class="s4-badge" style="background:linear-gradient(90deg,#FF2A85,#FF6BA8);">30 сек · деловое</div>
+            <div class="s4-badge" style="background:linear-gradient(90deg,#385EFF,#6E8BFF);">60–90 сек · работа</div>
+            <div class="s4-badge" style="background:linear-gradient(90deg,#8C52FF,#B07CFF);">300–500 слов · вуз</div>
+          </div>
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="scr-q-head">
+                <div class="scr-back">← Работа · 2 из 4</div>
+                <div class="scr-progress"><i></i></div>
+                <div class="scr-question">Какой результат вы можете доказать?</div>
+                <div class="scr-q-hint">Выберите факт или добавьте свой. Одно достижение — одна строка.</div>
+              </div>
+              <div class="scr-chips">
+                <div class="scr-chip selected">Сократил срок согласования с 3 недель до 8 рабочих дней</div>
+                <div class="scr-chip">Запустил проект с нуля: команда 4 человека, бюджет 200 тыс.</div>
+                <div class="scr-chip">Поднял конверсию лендинга с 2,1% до 3,4%</div>
+                <div class="scr-chip add">+ добавить свой результат</div>
+              </div>
+              <div class="scr-btn">Собрать версию →</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bar">
+        <span>Пользователь не пишет текст — он отвечает на точные вопросы под выбранный сценарий</span>
+        <span>RE_YOUME</span>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 5: DEMO SCREENS ============ -->
+    <section class="slide s5">
+      <div>
+        <div class="slide-tag">Как выглядит приложение</div>
+        <h2 class="slide-head">Три шага в интерфейсе: сценарий → факты → версия</h2>
+      </div>
+      <div class="demo-row">
+        <div class="demo-item">
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen scr-picker">
+              <div class="scr-head">
+                <div class="scr-brand"><span class="scr-logo">RY</span> RE_YOUME</div>
+                <div class="scr-title">Для какого момента<br>собираем?</div>
+                <div class="scr-sub">Выберите сценарий — вопросы и длина подстроятся</div>
+              </div>
+              <div class="scr-body">
+                <div class="scr-item active">
+                  <div class="scr-ico" style="background:linear-gradient(135deg,#385EFF,#6E8BFF);">Р</div>
+                  <div>Работа<small>собеседование · отклик</small></div>
+                </div>
+                <div class="scr-item">
+                  <div class="scr-ico" style="background:linear-gradient(135deg,#8C52FF,#B07CFF);">У</div>
+                  <div>Поступление<small>вуз · колледж · магистратура</small></div>
+                </div>
+                <div class="scr-item">
+                  <div class="scr-ico" style="background:linear-gradient(135deg,#FF2A85,#FF6BA8);">Д</div>
+                  <div>Деловое знакомство<small>мероприятие · партнёр</small></div>
+                </div>
+                <div class="scr-item">
+                  <div class="scr-ico" style="background:linear-gradient(135deg,#FF5648,#FF8A5C);">Л</div>
+                  <div>Личное знакомство<small>свидание · общий круг</small></div>
+                </div>
+              </div>
+              <div class="scr-btn">Продолжить →</div>
+            </div>
+          </div>
+          <div class="phone-caption"><span>01</span> · Выбор сценария</div>
+        </div>
+
+        <div class="demo-item">
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="scr-q-head">
+                <div class="scr-back">← Работа · 2 из 4</div>
+                <div class="scr-progress"><i></i></div>
+                <div class="scr-question">Какой результат вы можете доказать?</div>
+                <div class="scr-q-hint">Выберите факт или добавьте свой. Одно достижение — одна строка.</div>
+              </div>
+              <div class="scr-chips">
+                <div class="scr-chip selected">Сократил срок согласования с 3 недель до 8 рабочих дней</div>
+                <div class="scr-chip">Запустил проект с нуля: команда 4 человека, бюджет 200 тыс.</div>
+                <div class="scr-chip">Поднял конверсию лендинга с 2,1% до 3,4%</div>
+                <div class="scr-chip add">+ добавить свой результат</div>
+              </div>
+              <div class="scr-btn">Собрать версию →</div>
+            </div>
+          </div>
+          <div class="phone-caption"><span>02</span> · Факты и доказательства</div>
+        </div>
+
+        <div class="demo-item">
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="scr-result-head">
+                <div class="scr-result-pill">60–90 сек · Работа</div>
+                <div class="scr-result-title">Почему я подхожу<br>на роль аналитика</div>
+                <div class="scr-result-sub">Версия под вопрос нанимающего менеджера</div>
+              </div>
+              <div class="scr-result-body">
+                <div class="scr-line"><b>Кто я</b>Алексей, аналитик с 4 годами опыта в логистике и финансах</div>
+                <div class="scr-line"><b>Доказательство</b>Сократил срок согласования с 3 недель до 8 рабочих дней</div>
+                <div class="scr-line"><b>Связь с вакансией</b>Ищу роль, где смогу выстроить процессы анализа данных</div>
+              </div>
+              <div class="scr-actions">
+                <div class="scr-act primary">Практика Q&amp;A</div>
+                <div class="scr-act ghost">Экспорт</div>
+              </div>
+            </div>
+          </div>
+          <div class="phone-caption"><span>03</span> · Версия и практика</div>
+        </div>
+      </div>
+      <div class="footer-bar">
+        <span>Один и тот же профиль фактов — разные версии под работу, поступление, деловое и личное знакомство</span>
+        <span>RE_YOUME</span>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 6: FOUR VERSIONS ============ -->
+    <section class="slide s6">
+      <div>
+        <div class="slide-tag">Продукт в действии</div>
+        <h2 class="slide-head">Один человек — четыре разные самопрезентации</h2>
+      </div>
+      <div class="person-strip">
+        <div class="person-avatar">А</div>
+        <div>
+          <strong>Один профиль фактов:</strong> Алексей, 28 лет — опыт в аналитике, дипломный проект, волонтёрство, увлечение фотографией. RE_YOUME собирает из этого разные версии под каждый момент.
+        </div>
+      </div>
+      <div class="scenario-grid">
+        <div class="scenario-card">
+          <div class="sc-tag">Работа</div>
+          <div class="sc-title">Почему я подхожу</div>
+          <div class="sc-q">Вопрос: «Почему он подходит на роль?»</div>
+          <div class="sc-version"><b>60–90 секунд</b>Кто вы → 1 доказательный результат → связь с вакансией</div>
+        </div>
+        <div class="scenario-card study">
+          <div class="sc-tag">Поступление</div>
+          <div class="sc-title">Зачем мне эта программа</div>
+          <div class="sc-q">Вопрос: «Зачем ему эта программа?»</div>
+          <div class="sc-version"><b>300–500 слов</b>История выбора → проект или курс → знание вуза</div>
+        </div>
+        <div class="scenario-card biz">
+          <div class="sc-tag">Деловое знакомство</div>
+          <div class="sc-title">Кто я и чем полезен</div>
+          <div class="sc-q">Вопрос: «Кто он и чем полезен?»</div>
+          <div class="sc-version"><b>30 секунд</b>Имя → роль → чем полезен → повод для контакта</div>
+        </div>
+        <div class="scenario-card life">
+          <div class="sc-tag">Личное знакомство</div>
+          <div class="sc-title">Интересно ли продолжить</div>
+          <div class="sc-q">Вопрос: «Интересно ли продолжить?»</div>
+          <div class="sc-version"><b>15–30 секунд</b>Имя → живая деталь → вопрос собеседнику</div>
+        </div>
+      </div>
+      <div class="footer-bar">
+        <span>Пользователь выбирает сценарий — RE_YOUME собирает версию под вопрос другой стороны</span>
+        <span>RE_YOUME</span>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 7: FEATURES ============ -->
+    <section class="slide s7">
+      <div>
+        <div class="slide-tag">Функции приложения</div>
+        <h2 class="slide-head">Что умеет RE_YOUME</h2>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-ico">🎯</div>
+          <div class="feature-title">4 сценария</div>
+          <div class="feature-desc">Работа, поступление, деловое и личное знакомство — с разными вопросами и структурой.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-ico">🧩</div>
+          <div class="feature-title">Конструктор доказательств</div>
+          <div class="feature-desc">Подсказывает, какой факт или результат нужен, и не даёт скатиться в общие слова.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-ico">📏</div>
+          <div class="feature-title">Переключатель длины</div>
+          <div class="feature-desc">Одна история — 15–30 сек, 60–90 сек, 2 минуты или 300–500 слов.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-ico">🎙️</div>
+          <div class="feature-title">Тон и голос</div>
+          <div class="feature-desc">Строгий для HR, живой для знакомства, нейтральный для делового мероприятия.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-ico">💬</div>
+          <div class="feature-title">Практика Q&amp;A</div>
+          <div class="feature-desc">Тренировка ответов на уточняющие вопросы перед интервью, встречей или свиданием.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-ico">🧹</div>
+          <div class="feature-title">Проверка на клише</div>
+          <div class="feature-desc">Помечает шаблонные фразы и «ИИ-голос», предлагает живые формулировки.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-ico">📤</div>
+          <div class="feature-title">Экспорт и шаринг</div>
+          <div class="feature-desc">PDF, текст для письма, ссылка или заметка в телефоне — в один клик.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-ico">🗂️</div>
+          <div class="feature-title">Библиотека версий</div>
+          <div class="feature-desc">Все версии под разные моменты хранятся в одном месте и обновляются перед встречей.</div>
+        </div>
+      </div>
+      <div class="footer-bar">
+        <span>Каждая функция работает на один результат: версия под конкретный момент, а не универсальный текст</span>
+        <span>RE_YOUME</span>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 8: VALUE & RETENTION ============ -->
+    <section class="slide s8">
+      <div>
+        <div class="slide-tag">Ценность для пользователя</div>
+        <h2 class="slide-head" style="color:#fff;">Почему пользователь возвращается</h2>
+      </div>
+      <div class="value-grid">
+        <div class="value-card">
+          <div class="value-metric">×10</div>
+          <div class="value-title">Быстрее подготовка</div>
+          <div class="value-desc">3 минуты вместо 30 минут адаптации под каждый новый контекст — и без шаблонного текста.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-metric">+1</div>
+          <div class="value-title">Выше отклик</div>
+          <div class="value-desc">Версия отвечает на вопрос принимающей стороны, а не пересказывает биографию.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-metric">100%</div>
+          <div class="value-title">Уверенность</div>
+          <div class="value-desc">Пользователь заранее знает, что скажет вслух, и репетирует ответы на уточняющие вопросы.</div>
+        </div>
+      </div>
+      <div class="retention-strip">
+        <strong>Retention-цикл:</strong> собеседование → поступление → новая роль → деловое мероприятие → первое знакомство. Каждый новый момент — новая версия в RE_YOUME, поэтому приложение возвращается в жизнь пользователя снова и снова.
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 9: MARKET & MODEL ============ -->
+    <section class="slide s9">
+      <div>
+        <div class="slide-tag">Рынок и монетизация</div>
+        <h2 class="slide-head">Пересечение трёх растущих рынков</h2>
+      </div>
+      <div class="mm-grid">
+        <div>
+          <div class="mm-col-title">Рынок</div>
+          <div class="mm-stack">
+            <div class="mkt-card">
+              <div>
+                <div class="mkt-name">AI Career Coaching</div>
+                <div class="mkt-desc">Подготовка к интервью, анализ навыков, карьерные траектории</div>
+              </div>
+              <div style="text-align:right;">
+                <div class="mkt-size">$5.48B</div>
+                <div class="mkt-cagr">CAGR 22.3% → $14.82B к 2030</div>
+              </div>
+            </div>
+            <div class="mkt-card">
+              <div>
+                <div class="mkt-name">Resume Building Tools</div>
+                <div class="mkt-desc">Генерация резюме, ATS-совместимость, адаптация под вакансии</div>
+              </div>
+              <div style="text-align:right;">
+                <div class="mkt-size">$1.77B</div>
+                <div class="mkt-cagr">CAGR 12.7% → $3.17B к 2030</div>
+              </div>
+            </div>
+            <div class="mkt-card">
+              <div>
+                <div class="mkt-name">Онлайн-дейтинг и знакомства</div>
+                <div class="mkt-desc">Сотни миллионов профилей, где самопрезентация решает всё</div>
+              </div>
+              <div style="text-align:right;">
+                <div class="mkt-size">$6.18B</div>
+                <div class="mkt-cagr">364 млн пользователей</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="mm-col-title">Монетизация</div>
+          <div class="mm-stack">
+            <div class="bm-card2">
+              <div class="bm-badge">B2C · Freemium</div>
+              <div class="bm-t">Подписка Pro</div>
+              <div class="bm-d">Базовая версия — бесплатно. Pro: все сценарии, длины, практика Q&amp;A и экспорт.</div>
+            </div>
+            <div class="bm-card2">
+              <div class="bm-badge">B2B · Вузы и карьерные центры</div>
+              <div class="bm-t">Лицензии для студентов</div>
+              <div class="bm-d">Подготовка к поступлению в магистратуру, стажировкам и первому найму.</div>
+            </div>
+            <div class="bm-card2">
+              <div class="bm-badge">B2B2C · HR и дейтинг-платформы</div>
+              <div class="bm-t">White-label самопрезентации</div>
+              <div class="bm-d">Работодатель или платформа получает структурированные ответы на свои вопросы.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sources">
+        Источники: <a href="https://www.researchandmarkets.com/reports/6226142/ai-career-coach-global-market-report">The Business Research Company / Research and Markets, AI Career Coach Global Market Report 2026</a> · <a href="https://www.researchandmarkets.com/reports/6076380/resume-building-tool-market-report">Resume Building Tool Market Report 2026</a> · <a href="https://www.globaldatinginsights.com/news/bumble-gains-on-tinder-in-u-s-dating-app-market/">Global Dating Insights, 2025</a> · <a href="https://www.businessofapps.com/data/dating-app-market/">Business of Apps, Dating App Report 2025</a>
+      </div>
+      <div class="footer-bar">
+        <span>RE_YOUME занимает нишу на стыке: не документ, а версия под момент — для работы, учёбы и знакомств</span>
+        <span>RE_YOUME</span>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 10: ROADMAP & ASK ============ -->
+    <section class="slide s10">
+      <div>
+        <div class="slide-tag">План и запрос</div>
+        <h2 class="slide-head" style="color:#fff;">Что нужно, чтобы занять нишу</h2>
+      </div>
+      <div class="roadmap-grid">
+        <div class="road-card">
+          <div class="road-phase">Фаза 1 · 0–6 месяцев</div>
+          <div class="road-title">MVP и первые 1 000 пользователей</div>
+          <div class="road-desc">4 сценария, конструктор вопросов, версии разной длины, практика Q&amp;A. Тестирование на соискателях, абитуриентах и участниках нетворкинг-событий.</div>
+        </div>
+        <div class="road-card">
+          <div class="road-phase">Фаза 2 · 6–18 месяцев</div>
+          <div class="road-title">B2B-пилоты</div>
+          <div class="road-desc">3–5 вузов и карьерных центров, white-label с HR-платформами и дейтинг-сервисами. Первые повторные платежи и подтверждённый retention.</div>
+        </div>
+        <div class="road-card">
+          <div class="road-phase">Фаза 3 · 18–36 месяцев</div>
+          <div class="road-title">Масштабирование</div>
+          <div class="road-desc">Мультиязычность, международные сценарии, интеграции с ATS и job-бордами, расширение в деловой нетворкинг.</div>
+        </div>
+      </div>
+      <div class="ask-bar">
+        <div>
+          <div class="ask-label">Запрос на раунд</div>
+          <div class="ask-value">$1.5M seed</div>
+        </div>
+        <div class="ask-right">
+          18 месяцев runway · цель — 50 000 MAU и 3 B2B-контракта · ключевые метрики: конверсия в первую версию и возврат перед новым контактом
+        </div>
+      </div>
+      <div class="cta-row">
+        <span class="pill pill-white">Попробовать: 4 сценария бесплатно</span>
+        <span class="pill pill-outline" style="color:#fff; border-color:rgba(255,255,255,.5);">Работа · Поступление · Деловое · Личное</span>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<div class="controls">
+  <button class="ctrl-btn" id="prevBtn" aria-label="Назад">←</button>
+  <div class="ctrl-counter" id="counter">1 / 10</div>
+  <button class="ctrl-btn" id="nextBtn" aria-label="Вперёд">→</button>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const counter = document.getElementById('counter');
+  const progressBar = document.getElementById('progressBar');
+  const stage = document.getElementById('stage');
+  let current = 0;
+
+  function updateSlide(index) {
+    current = Math.max(0, Math.min(slides.length - 1, index));
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    counter.textContent = `${current + 1} / ${slides.length}`;
+    progressBar.style.width = `${((current + 1) / slides.length) * 100}%`;
+  }
+
+  document.getElementById('prevBtn').addEventListener('click', () => updateSlide(current - 1));
+  document.getElementById('nextBtn').addEventListener('click', () => updateSlide(current + 1));
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+      e.preventDefault(); updateSlide(current + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault(); updateSlide(current - 1);
+    } else if (e.key === 'Home') { updateSlide(0); }
+    else if (e.key === 'End') { updateSlide(slides.length - 1); }
+  });
+
+  let touchStartX = 0;
+  window.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
+  window.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 50) updateSlide(dx < 0 ? current + 1 : current - 1);
+  }, { passive: true });
+
+  function fitStage() {
+    const scaleX = (window.innerWidth - 32) / 1280;
+    const scaleY = (window.innerHeight - 84) / 720;
+    const scale = Math.min(scaleX, scaleY, 1.15);
+    stage.style.transform = `scale(${scale})`;
+  }
+  window.addEventListener('resize', fitStage);
+  fitStage();
+  updateSlide(0);
+</script>
+</body>
+</html>
