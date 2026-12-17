@@ -249,13 +249,13 @@
   /* ============ SLIDE 2: PROBLEM ============ */
   .s2 { background: #F5F6FB; }
   .problem-grid {
-    flex: 1;
+    height: 480px; flex: none;
     display: grid; grid-template-columns: repeat(4, 1fr);
     gap: 12px; margin: 10px 0 8px;
   }
   .problem-card {
     background: #fff; border-radius: 18px; padding: 16px 15px;
-    display: flex; flex-direction: column; justify-content: space-between; gap: 7px;
+    display: flex; flex-direction: column; justify-content: flex-start; gap: 10px;
     box-shadow: 0 10px 26px rgba(15, 20, 50, .06);
     border-top: 5px solid var(--blue);
   }
@@ -267,10 +267,10 @@
     display: flex; align-items: center; justify-content: center;
     font-size: 16px; font-weight: 900; color: #fff;
   }
-  .problem-title { font-size: 19px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
-  .problem-desc { font-size: 14px; color: #4A4E60; line-height: 1.42; }
+  .problem-title { font-size: 24px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+  .problem-desc { font-size: 14px; color: #4A4E60; line-height: 1.42; margin-top: 14px; }
   .problem-time {
-    font-size: 12.5px; font-weight: 800;
+    margin-top: auto; font-size: 12.5px; font-weight: 800;
     color: var(--text); background: #F5F6FB; border-radius: 8px;
     padding: 7px 10px; line-height: 1.3;
   }
@@ -318,11 +318,11 @@
     flex: 1; display: grid; grid-template-columns: 1.05fr 0.95fr;
     gap: 22px; align-items: center;
   }
-  .steps { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; height: 100%; }
+  .steps { display: flex; flex-direction: column; justify-content: center; gap: 10px; height: 100%; }
   .step {
     display: flex; gap: 13px; background: #fff; border-radius: 18px;
     padding: 14px 16px; box-shadow: 0 10px 26px rgba(15, 20, 50, .06);
-    flex: 1; align-items: center;
+    flex: 0 0 140px; height: 140px; align-items: center;
   }
   .step-num {
     width: 36px; height: 36px; border-radius: 50%;
@@ -356,75 +356,78 @@
   .person-strip {
     display: flex; align-items: center; gap: 12px;
     background: #0B0B14; color: #fff; border-radius: 14px;
-    padding: 11px 16px; font-size: 14px; font-weight: 500; line-height: 1.35;
-    margin: 6px 0 10px;
+    padding: 10px 16px; font-size: 13px; font-weight: 500; line-height: 1.35;
+    margin: 4px 0 8px;
   }
   .person-avatar {
-    width: 32px; height: 32px; border-radius: 50%;
+    width: 30px; height: 30px; border-radius: 50%;
     background: linear-gradient(135deg, #385EFF, #FF2A85);
     display: flex; align-items: center; justify-content: center;
-    font-weight: 800; font-size: 14px; flex-shrink: 0;
+    font-weight: 800; font-size: 13px; flex-shrink: 0;
   }
   .person-strip strong { color: #8FB0FF; }
   .scenario-grid {
-    flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+    height: 480px; flex: none;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
     margin-bottom: 4px;
   }
   .scenario-card {
-    background: #fff; border-radius: 18px; padding: 15px 14px;
-    display: flex; flex-direction: column; gap: 7px;
+    background: #fff; border-radius: 18px; padding: 14px 14px;
+    display: flex; flex-direction: column; gap: 8px;
     box-shadow: 0 10px 26px rgba(15, 20, 50, .07);
     border-top: 5px solid var(--blue);
   }
   .scenario-card.study { border-top-color: var(--purple); }
   .scenario-card.biz { border-top-color: var(--pink); }
   .scenario-card.life { border-top-color: var(--coral); }
-  .sc-tag { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
-  .sc-title { font-size: 18px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
-  .sc-q { font-size: 13px; font-weight: 700; color: #385EFF; line-height: 1.3; }
+  .sc-tag { font-size: 15px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .sc-title { font-size: 24px; font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; }
+  .sc-q { font-size: 17px; font-weight: 700; color: #385EFF; line-height: 1.25; }
   .scenario-card.study .sc-q { color: #7A4DFF; }
   .scenario-card.biz .sc-q { color: #E0247A; }
   .scenario-card.life .sc-q { color: #E04434; }
   .sc-version {
-    margin-top: auto; font-size: 12.5px; color: #2B2F40; line-height: 1.4;
+    margin-top: auto; font-size: 17px; color: #2B2F40; line-height: 1.3;
     background: #F5F6FB; border-radius: 10px; padding: 8px 10px;
   }
-  .sc-version b { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 2px; }
+  .sc-version b { display: block; font-size: 14px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 2px; }
 
   /* ============ SLIDE 7: FEATURES ============ */
   .s7 { background: #FFFFFF; }
   .feature-grid {
-    flex: 1; display: grid; grid-template-columns: repeat(4, 1fr);
-    grid-template-rows: repeat(2, 1fr); gap: 11px; margin: 8px 0 4px;
+    flex: none; display: grid; grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 240px); gap: 11px; margin: 8px 0 4px;
   }
   .feature-card {
     background: #F5F6FB; border-radius: 16px; padding: 14px 15px;
-    display: flex; flex-direction: column; justify-content: space-between; gap: 7px;
+    height: 240px;
+    display: flex; flex-direction: column; justify-content: flex-start; gap: 8px;
   }
   .feature-ico {
     width: 32px; height: 32px; border-radius: 10px; background: #fff;
     display: flex; align-items: center; justify-content: center;
     font-size: 15px; box-shadow: 0 4px 10px rgba(20, 24, 60, .07);
+    flex-shrink: 0;
   }
-  .feature-title { font-size: 16px; font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; }
+  .feature-title { font-size: 24px; font-weight: 800; line-height: 1.12; letter-spacing: -0.01em; }
   .feature-desc { font-size: 12.5px; color: #4A4E60; line-height: 1.38; }
 
   /* ============ SLIDE 8: VALUE ============ */
   .s8 { background: radial-gradient(circle at 80% 20%, #2B2D6E 0%, #0B0B14 55%, #06060A 100%); color: #fff; }
   .s8 .slide-tag { color: #9FA4C4; }
-  .value-grid { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 8px 0 10px; }
+  .value-grid { height: 480px; flex: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 8px 0 10px; }
   .value-card {
     background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14);
-    border-radius: 20px; padding: 18px 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    border-radius: 20px; padding: 18px 18px; display: flex; flex-direction: column; justify-content: flex-start; gap: 12px;
     backdrop-filter: blur(12px);
   }
   .value-metric {
-    font-size: 42px; font-weight: 800; letter-spacing: -0.04em; line-height: 1;
+    font-size: 64px; font-weight: 800; letter-spacing: -0.04em; line-height: 1;
     background: linear-gradient(90deg, #6E8BFF, #FF2A85);
     -webkit-background-clip: text; -webkit-text-fill-color: transparent;
   }
-  .value-title { font-size: 19px; font-weight: 800; line-height: 1.2; }
-  .value-desc { font-size: 14px; color: #B4B8D4; line-height: 1.42; }
+  .value-title { font-size: 24px; font-weight: 800; line-height: 1.2; }
+  .value-desc { font-size: 14px; color: #B4B8D4; line-height: 1.42; margin-top: auto; }
   .retention-strip {
     background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14);
     border-radius: 16px; padding: 14px 18px; font-size: 14.5px; color: #C7CCF0;
@@ -449,8 +452,8 @@
   }
   .mkt-card:nth-child(2) { border-left-color: var(--purple); }
   .mkt-card:nth-child(3) { border-left-color: var(--coral); }
-  .mkt-name { font-size: 15px; font-weight: 800; line-height: 1.2; }
-  .mkt-desc { font-size: 12px; color: var(--muted); line-height: 1.32; margin-top: 2px; }
+  .mkt-name { font-size: 19.5px; font-weight: 800; line-height: 1.2; }
+  .mkt-desc { font-size: 15.6px; color: var(--muted); line-height: 1.32; margin-top: 2px; }
   .mkt-size { font-size: 24px; font-weight: 800; letter-spacing: -0.03em; white-space: nowrap; }
   .mkt-cagr { font-size: 10.5px; font-weight: 700; color: #1FBF75; white-space: nowrap; }
   .bm-card2 {
@@ -477,11 +480,11 @@
   .roadmap-grid { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; margin: 8px 0 10px; }
   .road-card {
     background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14);
-    border-radius: 18px; padding: 16px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 7px;
+    border-radius: 18px; padding: 16px 16px; display: flex; flex-direction: column; justify-content: flex-start; gap: 10px;
   }
   .road-phase { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; color: #6E8BFF; }
-  .road-title { font-size: 18px; font-weight: 800; line-height: 1.2; }
-  .road-desc { font-size: 13px; color: #B4B8D4; line-height: 1.4; }
+  .road-title { font-size: 24px; font-weight: 800; line-height: 1.15; }
+  .road-desc { font-size: 13px; color: #B4B8D4; line-height: 1.4; margin-top: 14px; }
   .ask-bar {
     background: linear-gradient(90deg, #385EFF, #8C52FF);
     border-radius: 16px; padding: 14px 20px;
